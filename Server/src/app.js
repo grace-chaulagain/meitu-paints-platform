@@ -57,6 +57,12 @@ app.use(
           "'self'",
           "https://script.google.com",
           "https://script.googleusercontent.com",
+          // The admin's painter ID card download fetches the PDF from the
+          // signed link painter.service.js:getPainterIdCardDownloadUrl mints.
+          // That card is an "authenticated" asset, which Cloudinary only
+          // serves from api.cloudinary.com - not the res.cloudinary.com CDN
+          // img-src allows - so without this the download is refused.
+          "https://api.cloudinary.com",
         ],
         frameAncestors: ["'self'"],
         formAction: ["'self'"],
